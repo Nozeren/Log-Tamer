@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block head %}
+<title>Log Tamer</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/home.css') }}">
+<script type="text/javascript" src="{{ url_for('static', filename='script/home/index.js') }}" defer></script>
+<script src="https://pfau-software.de/json-viewer/dist/iife/index.js"></script>
+{% endblock %}
+
+
+{% block body %}
+    {% if lines %}
+        <script>
+            let lines = {{ lines | tojson }}
+            let indices = {{ indices | tojson }}
+            let bookmarks = {{ bookmarks | tojson }}
+        </script>
+        <section>
+            <div id="viewer">
+            </div>
+        </section>
+    {% endif %}
+
+
+{% endblock %}

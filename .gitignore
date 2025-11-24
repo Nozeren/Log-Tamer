@@ -1,0 +1,19 @@
+# =====================================
+# Virtual Environments
+# =====================================
+venv/
+.env/
+.venv/
+ENV/
+env/
+env.bak/
+
+# Flask cache, compiled templates
+*.cache
+.cache/
+*.pytest_cache/
+__pycache__/
+*.pyc
+
+# Config directory
+config/

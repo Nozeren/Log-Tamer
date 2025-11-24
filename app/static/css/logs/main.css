@@ -1,0 +1,206 @@
+
+/* VIEWER */
+#viewer {
+    display: flex;
+    min-width: 100%;
+    width: max-content;
+    flex-direction: column;
+    border-radius: 8px;
+    overflow: hidden;
+    padding: 0 0 10px 0;
+    margin-left: 1em;
+    font-size: 14px;
+    background-color: var(--secondary-clr);
+}
+.viewer-header{
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 7px 0 5px 2em;
+    margin: 0;
+    background-color: var(--sidebar-clr);
+    svg {
+        color: var(--muted-clr);
+    }
+}
+
+summary {
+    display: block;
+    cursor: pointer;
+    outline: 0;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+
+.tree-nav__item {
+    display: block;
+    white-space: nowrap;
+    position: relative;
+}
+
+.tree-nav__item.is-expandable::before {
+    border-left: 1px solid var(--muted-clr);
+    content: "";
+    height: 100%;
+    left: 0.8rem;
+    position: absolute;
+    top: 2.4rem;
+    height: calc(100% - 2.4rem);
+}
+
+.tree-nav__item .tree-nav__item {
+    margin-left: 2.4rem;
+}
+
+.tree-nav__item.is-expandable[open]::before {
+    border-left: 1px solid var(--selected-clr);
+}
+
+.tree-nav__item.is-expandable[open] > .tree-nav__item-title::before {
+    transform: rotate(90deg);
+    content: "▶";
+}
+
+.tree-nav__item.is-expandable > .tree-nav__item-title {
+    padding-left: 2.4rem;
+}
+
+.tree-nav__item.is-expandable > .tree-nav__item-title::before {
+    position: absolute;
+    will-change: transform;
+    transition: transform 300ms ease;
+    color: var(--description-clr);
+    font-size: 1.1rem;
+    content: "▷";
+    left: 0;
+    display: inline-block;
+    width: 1.6rem;
+    text-align: center;
+}
+
+.tree-nav__item-title {
+    cursor: pointer;
+    display: block;
+    outline: 0;
+    color: var(--text-clr);
+    font-size: 16px;
+    line-height: 2.2rem;
+}
+
+.tree-nav__item-title::-webkit-details-marker {
+    display: none;
+}
+
+.tree-nav__item:hover, .line-container:hover{
+    background-color: var(--muted-clr);
+    font-weight: bold;
+}
+
+.tree-nav__item[open] {
+    background-color: transparent;
+}
+
+/* LINE */
+.line-container{
+    display: flex;
+    padding-left: 2.4rem;
+    padding-bottom: .2em;
+    padding-top: .2em;
+}
+
+.line-summary {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.line-summary:hover{
+    cursor: pointer;
+}
+
+/* LINE CONTENT */
+
+/* LEVEL */
+.level-container{
+    width: 5em;
+    padding-right: .5em;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* TIME */
+.asctime {
+    padding-right: 2em;
+    color: var(--description-clr);
+    font-weight: lighter;
+    font-style: italic;
+    font-size: 12px;
+    position: relative;
+    cursor: help;
+}
+
+/* The asctime text */
+.asctime::after {
+    content: attr(data-tooltip);
+    position: absolute;
+    bottom: 120%; /* above the element */
+    left: 100%;
+    transform: translateX(-50%);
+    background: var(--secondary-clr);
+    color: var(--text-clr);
+    padding: 0.3rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.9rem; /* control size */
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+/* Show on hover */
+.asctime:hover::after {
+    opacity: 1;
+    transform: translateX(-50%) translateY(-5px);
+}
+/* */
+.message {
+    color: var(--text-clr);
+}
+
+/* LEVELS */
+.debug {
+    background-color: color-mix(in srgb, var(--debug-clr), transparent 90%);
+    color: var(--debug-clr);
+    border-radius: 5px;
+}
+
+.info{
+    background-color: color-mix(in srgb, var(--info-clr), transparent 90%);
+    color: var(--info-clr);
+    border-radius: 5px;
+}
+
+.error{
+    background-color: color-mix(in srgb, var(--error-clr), transparent 90%);
+    color: var(--error-clr);
+    border-radius: 5px;
+}
+
+.warning{
+    background-color: color-mix(in srgb, var(--warning-clr), transparent 90%);
+    color: var(--warning-clr);
+    border-radius: 5px;
+}
+
+/* Highlight */
+
+.tree-nav__item:has(.error) > .tree-nav__item-title::before {
+    color: var(--error-clr);
+}
+
+.tree-nav__item:not(:has(.error)) > .tree-nav__item-title::before{
+    color: var(--success-clr);
+}
+
